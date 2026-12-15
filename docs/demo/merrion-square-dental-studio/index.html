@@ -315,9 +315,9 @@
         return `I'm an AI receptionist assistant built as a live demo for ${biz} (disclosed under EU AI Act Article 50), not a human staff member. I answer missed calls and capture bookings 24/7.`;
       }
 
-      const timeMatch = msg.match(/(\d{1,2}:\d{2}|\d{1,2}\s?(?:am|pm))/);
-      const dayMatch = msg.match(/(monday|tuesday|wednesday|thursday|friday|saturday|tomorrow|today|next week)/);
-      const periodMatch = msg.match(/(morning|afternoon|evening)/);
+      const timeMatch = msg.match(/\b(\d{1,2}:\d{2}|\d{1,2}\s?(?:am|pm))\b/);
+      const dayMatch = msg.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|tomorrow|today|next week)\b/);
+      const periodMatch = msg.match(/\b(morning|afternoon|evening)\b/);
       const phoneMatch = msg.match(/(\+353|08[35679]|01\s?\d|\d{7,})/);
 
       if (phoneMatch) {
