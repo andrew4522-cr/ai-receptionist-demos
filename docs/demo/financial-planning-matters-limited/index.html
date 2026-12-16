@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Financial Planning Matters Limited (Dublin) — Live AI Receptionist Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f7f9;
+      --bg-surface: #ffffff;
+      --bg-ink: #0c1726;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-on-dark: #f8fafc;
+      --accent: #0f766e;
+      --accent-hover: #0d5f59;
+      --border: #e2e8f0;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #78350f;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px rgba(12, 23, 38, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-page); color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .eu-strip {
+      background: var(--amber-bg); border-bottom: 1px solid var(--amber-border);
+      color: var(--amber-text); font-size: 13px; font-weight: 500;
+      padding: 10px 20px; text-align: center;
+    }
+    .masthead {
+      background: linear-gradient(135deg, #0b1524 0%, #102438 60%, #0f363c 100%);
+      color: var(--text-on-dark); padding: 20px 24px 44px;
+    }
+    .masthead-inner { max-width: 1120px; margin: 0 auto; }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 26px;
+    }
+    .brand-mark {
+      display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #2dd4bf;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
+    }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99f6e4; font-size: 13px; font-weight: 600;
+    }
+    .live-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .nav-cta {
+      display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 10px;
+      background: #fff; color: var(--bg-ink); font-size: 13.5px; font-weight: 700; text-decoration: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: end; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-eyebrow { font-size: 13.5px; font-weight: 600; color: #5eead4; margin-bottom: 10px; }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+      font-size: clamp(2.4rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em;
+      margin: 0 0 12px 0; color: #fff;
+    }
+    .hero-sub { margin: 0; color: #cbd5e1; max-width: 58ch; font-size: 15px; }
+    .signal-callout {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      border-left: 3px solid #2dd4bf; border-radius: var(--radius-md); padding: 16px 18px;
+    }
+    .signal-label { font-size: 13px; font-weight: 600; color: #99f6e4; margin-bottom: 6px; }
+    .signal-quote { margin: 0; font-size: 14px; font-style: italic; color: #f1f5f9; }
+    .workspace {
+      max-width: 1120px; margin: -22px auto 48px; padding: 0 24px;
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; margin-top: 20px; } }
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .panel-head {
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .panel-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-primary); }
+    .panel-meta { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .panel-body { padding: 22px 24px; }
+    .chat-viewport {
+      height: 360px; overflow-y: auto; padding: 20px 24px; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .bubble { max-width: 86%; padding: 13px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.55; }
+    .bubble-ai {
+      align-self: flex-start; background: #fff; border: 1px solid var(--border);
+      border-bottom-left-radius: 4px; color: var(--text-primary);
+    }
+    .bubble-user {
+      align-self: flex-end; background: var(--bg-ink); color: #fff; border-bottom-right-radius: 4px;
+    }
+    .bubble-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--accent); }
+    .bubble-user .bubble-label { color: #99f6e4; }
+    .composer-wrap { padding: 16px 24px 22px; border-top: 1px solid var(--border); background: #fff; }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .prompt-chip {
+      border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; border-radius: 999px;
+      padding: 7px 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .prompt-chip:hover { background: var(--bg-ink); border-color: var(--bg-ink); color: #fff; }
+    .input-row { display: flex; gap: 10px; align-items: center; }
+    .chat-input {
+      flex: 1; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid #cbd5e1;
+      font-family: inherit; font-size: 14.5px; color: var(--text-primary); outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 12px 18px; border-radius: var(--radius-md); border: none;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--bg-ink); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text-primary); border: 1.5px solid #cbd5e1; }
+    .btn-full { width: 100%; }
+    .voice-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+    .sidebar-stack { display: flex; flex-direction: column; gap: 20px; }
+    .svc-list { list-style: none; margin: 0 0 18px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .svc-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+    .svc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 8px; flex-shrink: 0; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+    .select-input { width: 100%; padding: 11px 14px; border-radius: var(--radius-md); border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; margin-bottom: 14px; }
+    .consent-box {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: #f8fafc; border: 1px solid var(--border); font-size: 13px; color: var(--text-secondary);
+      margin-bottom: 14px; cursor: pointer;
+    }
+    .result-banner { display: none; margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md); font-size: 13.5px; }
+    .result-banner.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .footer-bar {
+      max-width: 1120px; margin: 0 auto 36px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .footer-bar a { color: var(--text-secondary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="eu-strip">
+    <strong>EU AI Act (Article 50) Transparency Notice:</strong> This interactive receptionist is an artificial intelligence (AI) system built as a live demo, not a human staff member.
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <nav class="nav-bar">
+        <a href="https://andrew4522-cr.github.io/ai-receptionist-demos/" class="brand-mark">
+          <span class="brand-dot"></span>
+          <span>Bridging the AI Gap</span>
+        </a>
+        <div class="nav-right">
+          <span class="live-pill"><span class="live-pill-dot"></span>Live AI Demo &bull; Dublin</span>
+          <a href="https://calendly.com/digitalaa/executive-briefing" target="_blank" rel="noopener noreferrer" class="nav-cta">Book 15-Min Call</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Prepared for Niall O&#x27;Connor (Founder) &bull; Mon-Fri 08:30-18:00, Sat 09:00-13:00</div>
+          <h1>Financial Planning Matters Limited</h1>
+          <p class="hero-sub">
+            Test how an Ireland-compliant AI receptionist answers missed calls in under 3 seconds, handles multi-turn scheduling, and captures enquiries 24/7.
+          </p>
+        </div>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel" aria-label="Interactive AI Receptionist">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Live AI Receptionist</h2>
+          <div class="panel-meta">Interactive multi-turn booking &amp; voice demo</div>
+        </div>
+        <label class="voice-toggle">
+          <input type="checkbox" id="voiceOutToggle" checked />
+          Speak replies
+        </label>
+      </div>
+
+      <div class="chat-viewport" id="chatLog">
+        <div class="bubble bubble-ai">
+          <span class="bubble-label">AI Receptionist</span>
+          Hi, welcome to Financial Planning Matters Limited - I&#x27;m an AI receptionist assistant built as a live demo for Niall&#x27;s team. Would you like to check appointment availability or book an emergency slot?
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="chips-row"><button type="button" class="prompt-chip" data-msg="Book Monday morning">Book Monday morning</button><button type="button" class="prompt-chip" data-msg="What are your opening hours?">What are your opening hours?</button><button type="button" class="prompt-chip" data-msg="How much is a consultation?">How much is a consultation?</button><button type="button" class="prompt-chip" data-msg="Urgent same-day slot">Urgent same-day slot</button></div>
+        <div class="input-row">
+          <input id="chatInput" class="chat-input" type="text" placeholder="Try: 'Book Monday morning' or 'What are your opening hours?'" autocomplete="off" />
+          <button type="button" id="micBtn" class="btn btn-outline">Mic</button>
+          <button type="button" id="sendBtn" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar-stack">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Pre-Loaded Knowledge</h2>
+            <div class="panel-meta">Mon-Fri 08:30-18:00, Sat 09:00-13:00</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <ul class="svc-list"><li><span class="svc-dot"></span><span>First-time buyer mortgage consultation</span></li><li><span class="svc-dot"></span><span>Mortgage switching &amp; rate review call</span></li><li><span class="svc-dot"></span><span>Approval-in-principle document check</span></li><li><span class="svc-dot"></span><span>Buy-to-let &amp; commercial advisory booking</span></li><li><span class="svc-dot"></span><span>15-minute discovery call scheduling</span></li></ul>
+          <a href="https://calendly.com/digitalaa/executive-briefing" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-full">
+            Book 15-Min Setup Walkthrough
+          </a>
+        </div>
+      </section>
+
+      <section class="panel" id="instant-callback">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Request Live AI Phone / WhatsApp Demo</h2>
+            <div class="panel-meta">Ireland S.I. 336/2011 Explicit Opt-In</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <form id="callbackForm">
+            <label class="field-label" for="channelSelect">Choose demo delivery</label>
+            <select id="channelSelect" class="select-input">
+              <option value="AI Phone Callback + Dublin WhatsApp Voice Note">AI Callback + Dublin WhatsApp Voice Note</option>
+              <option value="Dublin WhatsApp Voice Note">Dublin WhatsApp Voice Note only</option>
+              <option value="Consented AI Phone Callback">Consented AI Phone Callback only</option>
+            </select>
+            <label class="consent-box">
+              <input type="checkbox" id="consentCheck" required />
+              <span>I explicitly consent to receive a one-time AI callback and/or Dublin voice note demo for Financial Planning Matters Limited.</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Request Consented Demo Now</button>
+          </form>
+          <div id="callbackResult" class="result-banner"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer-bar">
+    <span>Built by Andrew Anderson &bull; Bridging the AI Gap (Dublin, Ireland)</span>
+    <a href="mailto:andrew@bridgingtheaigap.com?subject=Opt-Out%20financial-planning-matters-limited&body=Please%20remove%20Financial Planning Matters Limited%20from%20future%20outreach.">One-click opt-out &amp; permanent suppression</a>
+  </footer>
+
+  <script>
+    const DEMO = {"slug": "financial-planning-matters-limited", "business_name": "Financial Planning Matters Limited", "city": "Dublin", "niche": "financial advisors", "dm_display": "Niall O&#x27;Connor", "opening_hours": "Mon-Fri 08:30-18:00, Sat 09:00-13:00", "services": ["First-time buyer mortgage consultation", "Mortgage switching & rate review call", "Approval-in-principle document check", "Buy-to-let & commercial advisory booking", "15-minute discovery call scheduling"], "calendly_url": "https://calendly.com/digitalaa/executive-briefing"};
+    const chatLog = document.getElementById('chatLog');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const micBtn = document.getElementById('micBtn');
+    const voiceOutToggle = document.getElementById('voiceOutToggle');
+    const callbackForm = document.getElementById('callbackForm');
+    const callbackResult = document.getElementById('callbackResult');
+
+    const state = { day: null, slot: null, name: null, phone: null };
+
+    function appendBubble(role, text) {
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'bubble bubble-user' : 'bubble bubble-ai';
+      const lbl = document.createElement('span');
+      lbl.className = 'bubble-label';
+      lbl.textContent = role === 'user' ? 'You' : 'AI Receptionist';
+      wrap.appendChild(lbl);
+      const body = document.createElement('div');
+      body.textContent = text;
+      wrap.appendChild(body);
+      chatLog.appendChild(wrap);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function speakText(text) {
+      if (!voiceOutToggle.checked || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-IE'; u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function smartReply(raw) {
+      const msg = raw.trim().toLowerCase();
+      const biz = DEMO.business_name;
+      const hrs = DEMO.opening_hours;
+      const svcs = DEMO.services.slice(0, 3).join(', ');
+
+      if (/who are you|human|real person|robot|bot|are you ai/.test(msg)) {
+        return `I'm an AI receptionist assistant built as a live demo for ${biz} (disclosed under EU AI Act Article 50), not a human staff member. I answer missed calls and capture bookings 24/7.`;
+      }
+
+      const timeMatch = msg.match(/\b(\d{1,2}:\d{2}|\d{1,2}\s?(?:am|pm))\b/);
+      const dayMatch = msg.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|tomorrow|today|next week)\b/);
+      const periodMatch = msg.match(/\b(morning|afternoon|evening)\b/);
+      const phoneMatch = msg.match(/(\+353|08[35679]|01\s?\d|\d{7,})/);
+
+      if (phoneMatch) {
+        state.phone = phoneMatch[0];
+        const when = state.slot ? `${state.day || 'your chosen day'} at ${state.slot}` : (state.day || 'your preferred slot');
+        return `Brilliant — I've logged ${state.phone} for ${when} at ${biz}. In a live setup this pushes straight into your calendar and sends an instant SMS confirmation. You can also book 15 minutes with Andrew using the walkthrough button on the right.`;
+      }
+
+      if (timeMatch) {
+        state.slot = timeMatch[1];
+        return `Lovely, I've provisionally held ${state.day ? state.day + ' ' : ''}at ${state.slot} with ${biz}. What full name and mobile number should I put on the booking?`;
+      }
+
+      if (dayMatch || periodMatch) {
+        const d = dayMatch ? dayMatch[1].charAt(0).toUpperCase() + dayMatch[1].slice(1) : 'your preferred day';
+        state.day = d;
+        const p = periodMatch ? periodMatch[1] : '';
+        const slots = p === 'afternoon' || p === 'evening' ? '14:15 or 16:00' : '09:30 or 11:00';
+        return `Great — for ${d}${p ? ' ' + p : ''} at ${biz}, I have openings at ${slots}. Which time suits you best, and what name should I put on the booking?`;
+      }
+
+      if (/pain|emergency|toothache|urgent|broken|swelling/.test(msg)) {
+        return `I'll flag that as urgent for ${biz} right away. We keep same-day priority slots at 11:30 and 15:45 (${hrs}). Which time suits you, and what name and number should I note?`;
+      }
+
+      if (/invisalign|aligner|orthodont|braces/.test(msg)) {
+        return `I can book an Invisalign & clear aligner consultation at ${biz}. We have slots this Thursday at 10:00 or Friday at 15:00 — which works better for you?`;
+      }
+
+      if (/price|cost|how much|fee|quote|consult/.test(msg)) {
+        return `I can arrange an initial consultation at ${biz} covering ${svcs}. Exact fees are confirmed after assessment with ${DEMO.dm_display}'s team. Would Monday morning or Tuesday afternoon suit you?`;
+      }
+
+      if (/hour|open|weekend|where|location|address/.test(msg)) {
+        return `${biz} in ${DEMO.city} is open ${hrs}. Would you like me to hold a morning or afternoon slot for you?`;
+      }
+
+      if (state.day && !state.phone && raw.trim().split(/\s+/).length <= 4) {
+        state.name = raw.trim();
+        return `Thanks ${state.name}! And what's the best mobile number for ${biz} to send your confirmation text?`;
+      }
+
+      return `As ${biz}'s AI receptionist demo, I can help schedule ${DEMO.services[0] || 'a consultation'} (${hrs}). What day and time would suit you best?`;
+    }
+
+    function sendChat(overrideText) {
+      const text = (typeof overrideText === 'string' ? overrideText : chatInput.value).trim();
+      if (!text) return;
+      chatInput.value = '';
+      appendBubble('user', text);
+      setTimeout(() => {
+        const reply = smartReply(text);
+        appendBubble('ai', reply);
+        speakText(reply);
+      }, 260);
+    }
+
+    sendBtn.addEventListener('click', () => sendChat());
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
+    document.querySelectorAll('.prompt-chip').forEach((b) => b.addEventListener('click', () => sendChat(b.getAttribute('data-msg'))));
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      const rec = new SpeechRec();
+      rec.lang = 'en-IE';
+      rec.onresult = (e) => { const t = e.results[0][0].transcript; if (t) sendChat(t); };
+      rec.onend = () => { micBtn.textContent = 'Mic'; };
+      micBtn.addEventListener('click', () => { micBtn.textContent = 'Listening...'; try { rec.start(); } catch (e) { micBtn.textContent = 'Mic'; } });
+    } else {
+      micBtn.style.display = 'none';
+    }
+
+    callbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('consentCheck').checked) return;
+      const ch = document.getElementById('channelSelect').value;
+      const subj = encodeURIComponent(`Consented AI Demo Request — ${DEMO.business_name}`);
+      const body = encodeURIComponent(
+        `Hi Andrew,\n\nI just tested the live browser demo for ${DEMO.business_name} and explicitly consent under Ireland S.I. 336/2011 to receive a ${ch}.\n\nBest contact number: `
+      );
+      callbackResult.className = 'result-banner ok';
+      callbackResult.innerHTML =
+        `<strong>Consent recorded.</strong> Click below to confirm your callback number or grab a 15-minute slot directly:<br /><br />` +
+        `<a class="btn btn-primary" style="margin-right:8px;" href="mailto:andrew@bridgingtheaigap.com?subject=${subj}&body=${body}">Send Consented Callback Request</a>` +
+        `<a class="btn btn-dark" target="_blank" rel="noopener noreferrer" href="${DEMO.calendly_url}">Book 15-Min Call</a>`;
+    });
+  </script>
+</body>
+</html>
