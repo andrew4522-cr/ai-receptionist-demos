@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ranelagh Smile Clinic - Phase-2 AI Receptionist Pilot Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7f9; --surface: #ffffff; --ink: #0c1726; --muted: #475569;
+      --accent: #0f766e; --accent-dark: #0d5f59; --border: #e2e8f0;
+      --amber-bg: #fffbeb; --amber-bd: #fcd34d; --amber-tx: #78350f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .eu-strip { background: var(--amber-bg); border-bottom: 1px solid var(--amber-bd); color: var(--amber-tx); font-size: 13px; font-weight: 500; padding: 10px 20px; text-align: center; }
+    .hero { background: linear-gradient(135deg, #0b1524 0%, #102438 60%, #0f363c 100%); color: #fff; padding: 34px 24px 64px; }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(45,212,191,0.14); border: 1px solid rgba(45,212,191,0.35); color: #99f6e4; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.3rem); line-height: 1.06; margin: 0 0 12px 0; }
+    .sub { color: #cbd5e1; max-width: 64ch; margin: 0; font-size: 15.5px; }
+    .grid { max-width: 1060px; margin: -30px auto 52px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px rgba(12,23,38,0.06); }
+    .card h2 { margin: 0 0 8px 0; font-size: 19px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .signal-box { background: #f8fafc; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .signal-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 4px; }
+    .signal-q { margin: 0; font-size: 14px; color: var(--ink); }
+    .calc-row { margin: 16px 0; }
+    .calc-label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .roi-band { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .metric-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; }
+    .metric-k { font-size: 12px; font-weight: 600; color: var(--accent-dark); }
+    .metric-v { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .svc-list { list-style: none; padding: 0; margin: 14px 0 0 0; display: grid; gap: 8px; }
+    .svc-list li { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+    .svc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .offer-card { background: #0c1726; color: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 16px 36px rgba(12,23,38,0.16); }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 6px; }
+    .price-big { font-size: 38px; font-weight: 700; color: #5eead4; }
+    .price-sub { font-size: 14px; color: #cbd5e1; }
+    .guarantee { background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: #ccfbf1; margin: 16px 0; }
+    .btn { display: block; width: 100%; text-align: center; padding: 14px 18px; border-radius: 12px; font-weight: 700; font-size: 14.5px; text-decoration: none; margin-top: 10px; }
+    .btn-primary { background: #14b8a6; color: #042f2e; }
+    .btn-primary:hover { background: #2dd4bf; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .steps-list { margin: 16px 0 0 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; display: grid; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="eu-strip">
+    Transparency Notice (EU AI Act Art. 50): Interactive reception preview &amp; pilot proposal powered by an automated AI system.
+  </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Prepared for Ciaran Walsh (Practice Owner &amp; Principal Dentist) &bull; 3.9&#9733; &bull; 62 Google reviews</div>
+      <h1>14-Day AI Receptionist Pilot for Ranelagh Smile Clinic</h1>
+      <p class="sub">Following your interactive demo review, here is the bespoke missed-call recovery math and 72-hour turnkey deployment plan for Ranelagh Smile Clinic in Dublin (Mon-Fri 08:30-18:00, Sat 09:00-13:00).</p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Missed-Call Revenue Recovery Estimate</h2>
+      <p class="muted">Adjust the sliders to match Ranelagh Smile Clinic's weekly call overflow and average booking value.</p>
+      <div class="signal-box"><div class="signal-k">Verified Patient / Caller Signal</div><p class="signal-q">&ldquo;Hard to book an emergency appointment, no answer on the phone all morning&rdquo;</p></div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Missed / Overflow Calls per Week</span><span id="missedOut">14 calls/wk</span></div>
+        <input id="missedSlider" type="range" min="4" max="40" value="14" />
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Average New Patient / Client Value</span><span id="valOut">€180</span></div>
+        <input id="valSlider" type="range" min="80" max="800" step="20" value="180" />
+      </div>
+      <div class="roi-band">
+        <div class="metric-box">
+          <div class="metric-k">Conservative Recovered Revenue / Mo (35% capture)</div>
+          <div class="metric-v" id="recMo">€0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-k">Pilot Net Return Multiple vs €349/mo</div>
+          <div class="metric-v" id="roiMult">0.0x</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 24px;">Pre-Configured Triage Workflows</h2>
+      <p class="muted">Already loaded into your live interactive browser demo:</p>
+      <ul class="svc-list"><li><span class="svc-dot"></span><span>Emergency dental pain &amp; same-day toothache relief</span></li><li><span class="svc-dot"></span><span>Routine dental check-up, scale &amp; polish</span></li><li><span class="svc-dot"></span><span>Invisalign &amp; clear aligner consultation</span></li><li><span class="svc-dot"></span><span>Dental implants &amp; restorative crowns</span></li><li><span class="svc-dot"></span><span>Pediatric &amp; family dental checkup</span></li></ul>
+    </section>
+
+    <aside class="offer-card">
+      <div class="kicker" style="margin-bottom:8px;">Turnkey 14-Day Live Pilot</div>
+      <div class="price-row">
+        <span class="price-big">€499</span>
+        <span class="price-sub">14-day live deployment &rarr; €349/mo only if kept</span>
+      </div>
+      <div class="guarantee">
+        <strong>100% Money-Back Pilot Guarantee:</strong> Zero lock-in contract. If the AI receptionist does not book measurable enquiries on your overflow line within 14 days, you pay €0.
+      </div>
+      <a class="btn btn-primary" href="https://calendly.com/digitalaa/executive-briefing?utm_source=phase2_proposal&amp;utm_medium=pilot_499&amp;utm_campaign=ranelagh-smile-clinic" target="_blank" rel="noopener noreferrer">Activate 14-Day Risk-Free Pilot (€499) - Priority Onboarding Slot</a>
+      <a class="btn btn-secondary" href="https://andrew4522-cr.github.io/ai-receptionist-demos/demo/ranelagh-smile-clinic/" target="_blank" rel="noopener noreferrer">Re-Open Interactive Browser Demo &rarr;</a>
+      <ol class="steps-list">
+        <li>Day 1: Connect overflow/after-hours forwarding (zero disruption to main desk).</li>
+        <li>Day 2: Verify Irish English triage scripts, clinic FAQ, and SMS/calendly booking handoff.</li>
+        <li>Days 3-14: Live missed-call recovery report sent every Friday with booked lead metrics.</li>
+      </ol>
+    </aside>
+  </main>
+
+  <script>
+    const mSlider = document.getElementById('missedSlider');
+    const vSlider = document.getElementById('valSlider');
+    function recalc() {
+      const m = Number(mSlider.value);
+      const v = Number(vSlider.value);
+      document.getElementById('missedOut').textContent = m + ' calls/wk';
+      document.getElementById('valOut').textContent = '€' + v;
+      const monthlyRecovered = Math.round(m * 4.33 * 0.35 * v);
+      const mult = (monthlyRecovered / 349).toFixed(1);
+      document.getElementById('recMo').textContent = '€' + monthlyRecovered.toLocaleString();
+      document.getElementById('roiMult').textContent = mult + 'x';
+    }
+    mSlider.addEventListener('input', recalc);
+    vSlider.addEventListener('input', recalc);
+    recalc();
+  </script>
+</body>
+</html>
